@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بلو تك | حلول السحابة والمستقبل الرقمي</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. المتغيرات والأساسيات (Variables & Reset)
+           ========================================= */
+        :root {
+            /* تدرجات الأزرق الاحترافية */
+            --blue-dark: #0A192F;
+            --blue-primary: #0052D4;
+            --blue-light: #4364F7;
+            --blue-cyan: #6FB1FC;
+            --blue-gradient: linear-gradient(135deg, #0052D4 0%, #4364F7 50%, #6FB1FC 100%);
+            
+            /* الألوان الأساسية */
+            --white-pure: #ffffff;
+            --white-off: #f4f7f6;
+            --gray-light: #e0e0e0;
+            --text-dark: #333333;
+            --text-muted: #666666;
+            
+            /* تأثيرات الحركة */
+            --transition-fast: 0.3s ease;
+            --transition-slow: 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --shadow-soft: 0 10px 30px rgba(0, 82, 212, 0.1);
+            --shadow-hover: 0 20px 40px rgba(0, 82, 212, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Almarai', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--white-off);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--blue-dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 20%;
+            width: 60%;
+            height: 4px;
+            background: var(--blue-gradient);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* الأزرار */
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition-fast);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--blue-gradient);
+            color: var(--white-pure);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white-pure);
+            border: 2px solid var(--white-pure);
+        }
+
+        .btn-outline:hover {
+            background: var(--white-pure);
+            color: var(--blue-primary);
+        }
+
+        /* =========================================
+           2. شريط التنقل (Navbar)
+           ========================================= */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: var(--transition-fast);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: var(--white-pure);
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .navbar.scrolled .logo,
+        .navbar.scrolled .nav-links a {
+            color: var(--blue-dark);
+        }
+
+        .navbar.scrolled .btn-outline {
+            border-color: var(--blue-primary);
+            color: var(--blue-primary);
+        }
+
+        .navbar.scrolled .btn-outline:hover {
+            background: var(--blue-gradient);
+            color: var(--white-pure);
+            border-color: transparent;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white-pure);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .logo span {
+            color: var(--blue-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white-pure);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition-fast);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            right: 0;
+            background: var(--blue-cyan);
+            transition: var(--transition-fast);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--white-pure);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+        }
+
+        .navbar.scrolled .mobile-menu-btn {
+            color: var(--blue-dark);
+        }
+
+        /* =========================================
+           3. الواجهة الرئيسية (Hero Section)
+           ========================================= */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(-45deg, #0A192F, #0052D4, #4364F7, #6FB1FC);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--white-pure);
+            text-align: center;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* أمواج برمجية في أسفل الهيرو */
+        .custom-shape-divider-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+
+        .custom-shape-divider-bottom svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 100px;
+        }
+
+        .custom-shape-divider-bottom .shape-fill {
+            fill: var(--white-off);
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* =========================================
+           4. قسم الإحصائيات (Stats)
+           ========================================= */
+        .stats-section {
+            padding: 60px 0;
+            background: var(--white-pure);
+            margin-top: -30px;
+            position: relative;
+            z-index: 5;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--blue-primary);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* =========================================
+           5. قسم الخدمات (Services)
+           ========================================= */
+        .services-section {
+            padding: 100px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--white-pure);
+            padding: 50px 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-slow);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+            border-bottom-color: var(--blue-cyan);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(0, 82, 212, 0.05);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--blue-primary);
+            margin-bottom: 25px;
+            transition: var(--transition-fast);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--blue-gradient);
+            color: var(--white-pure);
+            border-radius: 50%;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: var(--blue-dark);
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .service-link {
+            color: var(--blue-primary);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition-fast);
+        }
+
+        .service-link:hover {
+            color: var(--blue-dark);
+            gap: 10px;
+        }
+
+        /* =========================================
+           6. معرض الأعمال (Portfolio / Projects)
+           ========================================= */
+        .portfolio-section {
+            padding: 100px 0;
+            background: var(--white-pure);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: none;
+            background: var(--white-off);
+            color: var(--text-dark);
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--blue-primary);
+            color: var(--white-pure);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            background: var(--blue-dark);
+            aspect-ratio: 4/3;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            opacity: 0.8;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--blue-dark) 0%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+            opacity: 0.3;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .portfolio-overlay h4 {
+            color: var(--white-pure);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .portfolio-overlay p {
+            color: var(--blue-cyan);
+            font-weight: 700;
+        }
+
+        /* =========================================
+           7. خطط الأسعار (Pricing)
+           ========================================= */
+        .pricing-section {
+            padding: 100px 0;
+            background: var(--white-off);
+        }
+
+        .pricing-toggle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .toggle-label {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--gray-light);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--blue-primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            align-items: center;
+        }
+
+        .price-card {
+            background: var(--white-pure);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            transition: var(--transition-fast);
+        }
+
+        .price-card.popular {
+            background: var(--blue-dark);
+            color: var(--white-pure);
+            transform: scale(1.05);
+            border-top: 5px solid var(--blue-cyan);
+        }
+
+        .price-card.popular .price-amount,
+        .price-card.popular h3,
+        .price-card.popular li {
+            color: var(--white-pure);
+        }
+
+        .price-card h3 {
+            font-size: 1.5rem;
+            color: var(--blue-dark);
+            margin-bottom: 15px;
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--blue-primary);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .price-amount span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-right: 5px;
+        }
+
+        .price-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: right;
+        }
+
+        .price-features li {
+            margin-bottom: 15px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-features li i {
+            color: var(--blue-cyan);
+        }
+
+        /* =========================================
+           8. قسم التواصل (Contact Form)
+           ========================================= */
+        .contact-section {
+            padding: 100px 0;
+            background: var(--white-pure);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: var(--white-off);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .contact-info {
+            background: var(--blue-gradient);
+            padding: 60px;
+            color: var(--white-pure);
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-item i {
+            font-size: 24px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 50%;
+        }
+
+        .contact-form {
+            padding: 60px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid var(--gray-light);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: var(--white-pure);
+            transition: var(--transition-fast);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--blue-primary);
+            box-shadow: 0 0 0 4px rgba(0, 82, 212, 0.1);
+        }
+
+        textarea.form-control {
+            height: 150px;
+            resize: none;
+        }
+
+        /* =========================================
+           9. الفوتر (Footer)
+           ========================================= */
+        .footer {
+            background: var(--blue-dark);
+            color: var(--white-pure);
+            padding: 80px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-about p {
+            color: var(--gray-light);
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--white-pure);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .social-icons a:hover {
+            background: var(--blue-primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--blue-cyan);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--gray-light);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--blue-cyan);
+            padding-right: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray-light);
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           10. التجاوب مع الشاشات (Responsive)
+           ========================================= */
+        @media (max-width: 1024px) {
+            .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-links {
+                position: fixed; top: 70px; right: -100%; width: 100%; height: 100vh;
+                background: var(--white-pure); flex-direction: column; padding: 40px 20px;
+                transition: var(--transition-slow); box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { color: var(--blue-dark); font-size: 1.2rem; }
+            .mobile-menu-btn { display: block; }
+            
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .price-card.popular { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">بلو<span>تك</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#portfolio">أعمالنا</a></li>
+                <li><a href="#pricing">الباقات</a></li>
+                <li><a href="#contact" class="btn btn-outline" style="padding: 8px 25px;">تواصل معنا</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 أحدث تقنيات السحابة لعام 2026</div>
+            <h1>ارتقِ بأعمالك نحو<br>السحابة الزرقاء</h1>
+            <p>نقدم حلولاً برمجية ذكية وبنية تحتية سحابية متكاملة تساعد الشركات على النمو والابتكار في العصر الرقمي بأعلى معايير الأمان.</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">استكشف خدماتنا</a>
+                <a href="#portfolio" class="btn btn-outline">شاهد أعمالنا</a>
+            </div>
+        </div>
+        <div class="custom-shape-divider-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </header>
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3 class="counter" data-target="500">0</h3>
+                    <p>مشروع منجز</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="120">0</h3>
+                    <p>خبير برمجي</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="99">0</h3>
+                    <p>نسبة الاستقرار %</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="24">0</h3>
+                    <p>ساعة دعم فني</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>حلولنا الرقمية المبتكرة</h2>
+                <p>نغطي كافة احتياجاتك التقنية من البرمجة إلى الاستضافة السحابية الآمنة.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <h3>استضافة سحابية</h3>
+                    <p>خوادم سريعة ومستقرة تضمن بقاء موقعك وتطبيقاتك متاحة بنسبة 99.9% على مدار الساعة.</p>
+                    <a href="#" class="service-link">المزيد من التفاصيل <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>تطوير الويب</h3>
+                    <p>برمجة وتصميم منصات تفاعلية متطورة باستخدام أحدث أطر العمل (React & Node.js).</p>
+                    <a href="#" class="service-link">المزيد من التفاصيل <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>الأمن السيبراني</h3>
+                    <p>حماية بياناتك وأنظمتك بأقوى بروتوكولات التشفير لمنع أي هجمات سيبرانية محتملة.</p>
+                    <a href="#" class="service-link">المزيد من التفاصيل <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>تطبيقات الجوال</h3>
+                    <p>تطوير تطبيقات أندرويد وآيفون بتجربة مستخدم سلسة وأداء عالي الجودة.</p>
+                    <a href="#" class="service-link">المزيد من التفاصيل <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-brain"></i></div>
+                    <h3>الذكاء الاصطناعي</h3>
+                    <p>دمج أدوات تحليل البيانات والذكاء الاصطناعي لأتمتة المهام وتسهيل اتخاذ القرار.</p>
+                    <a href="#" class="service-link">المزيد من التفاصيل <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-search-dollar"></i></div>
+                    <h3>التسويق الرقمي</h3>
+                    <p>تحسين محركات البحث SEO وإدارة الحملات الإعلانية بذكاء لتحقيق أعلى عائد.</p>
+                    <a href="#" class="service-link">المزيد من التفاصيل <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio-section" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>مشاريع نفخر بها</h2>
+                <p>تصفح أحدث التطبيقات والمنصات التي قمنا ببنائها لعملائنا في مختلف القطاعات.</p>
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="web">منصات ويب</button>
+                <button class="filter-btn" data-filter="app">تطبيقات</button>
+                <button class="filter-btn" data-filter="cloud">حلول سحابية</button>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dashboard">
+                    <div class="portfolio-overlay">
+                        <h4>منصة بيانات مالية</h4>
+                        <p>تطوير ويب - React</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="app">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mobile App">
+                    <div class="portfolio-overlay">
+                        <h4>تطبيق متجر ذكي</h4>
+                        <p>تطبيقات جوال - Flutter</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="cloud">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cloud Network">
+                    <div class="portfolio-overlay">
+                        <h4>بنية تحتية لمستشفى</h4>
+                        <p>حلول سحابية - AWS</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>باقات الاستضافة والتطوير</h2>
+                <p>خطط مرنة تناسب جميع أحجام الشركات. اختر ما يناسب نمو أعمالك.</p>
+            </div>
+            
+            <div class="pricing-toggle">
+                <span class="toggle-label">شهري</span>
+                <label class="switch">
+                    <input type="checkbox" id="pricingToggle">
+                    <span class="slider"></span>
+                </label>
+                <span class="toggle-label">سنوي <span style="color:var(--blue-cyan);font-size:0.8rem;">(خصم 20%)</span></span>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>الباقة الأساسية</h3>
+                    <div class="price-amount"><span class="currency">$</span><span class="value" data-monthly="49" data-yearly="470">49</span><span>/شهر</span></div>
+                    <ul class="price-features">
+                        <li><i class="fas fa-check-circle"></i> مساحة سحابية 50GB</li>
+                        <li><i class="fas fa-check-circle"></i> دومين مجاني</li>
+                        <li><i class="fas fa-check-circle"></i> حماية SSL</li>
+                        <li><i class="fas fa-check-circle"></i> دعم فني بالبريد</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="border-color:var(--blue-primary); color:var(--blue-primary); width:100%;">ابدأ الآن</a>
+                </div>
+                
+                <div class="price-card popular">
+                    <h3>باقة الأعمال</h3>
+                    <div class="price-amount"><span class="currency">$</span><span class="value" data-monthly="99" data-yearly="950">99</span><span>/شهر</span></div>
+                    <ul class="price-features">
+                        <li><i class="fas fa-check-circle"></i> مساحة سحابية 200GB</li>
+                        <li><i class="fas fa-check-circle"></i> استضافة سريعة (NVMe)</li>
+                        <li><i class="fas fa-check-circle"></i> نسخ احتياطي يومي</li>
+                        <li><i class="fas fa-check-circle"></i> دعم فني 24/7</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="background:var(--white-pure); color:var(--blue-dark); width:100%;">اطلبها الآن</a>
+                </div>
+
+                <div class="price-card">
+                    <h3>باقة الشركات</h3>
+                    <div class="price-amount"><span class="currency">$</span><span class="value" data-monthly="199" data-yearly="1910">199</span><span>/شهر</span></div>
+                    <ul class="price-features">
+                        <li><i class="fas fa-check-circle"></i> مساحة سحابية غير محدودة</li>
+                        <li><i class="fas fa-check-circle"></i> خادم افتراضي خاص (VPS)</li>
+                        <li><i class="fas fa-check-circle"></i> مدير حساب شخصي</li>
+                        <li><i class="fas fa-check-circle"></i> حماية متقدمة ضد DDoS</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="border-color:var(--blue-primary); color:var(--blue-primary); width:100%;">تواصل مع المبيعات</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>لنبني المستقبل معاً</h3>
+                    <p style="margin-bottom: 40px; color: rgba(255,255,255,0.8);">فريقنا جاهز للاستماع لأفكارك وتحويلها إلى واقع تقني ملموس. لا تتردد في التواصل معنا للحصول على استشارة مجانية.</p>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>العنوان</h4>
+                            <p>مجمع التقنية، مدينة الرياض، السعودية</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>الهاتف</h4>
+                            <p dir="ltr">+966 50 123 4567</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>البريد الإلكتروني</h4>
+                            <p>hello@bluetech.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 style="color:var(--blue-dark); margin-bottom: 25px; font-size:1.8rem;">أرسل لنا رسالة</h3>
+                    <form onsubmit="event.preventDefault(); alert('تم إرسال الرسالة بنجاح! سنتواصل معك قريباً.');">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="الاسم الكامل" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="البريد الإلكتروني" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="موضوع الرسالة">
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="اكتب تفاصيل مشروعك هنا..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">إرسال الرسالة <i class="fas fa-paper-plane" style="margin-right:8px;"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h2 class="logo" style="margin-bottom: 15px;">بلو<span>تك</span></h2>
+                    <p>شركة رائدة في تقديم الحلول البرمجية والبنية التحتية السحابية. نسعى لتمكين الشركات من العبور نحو المستقبل الرقمي بأمان وسرعة.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>الخدمات</h4>
+                    <ul>
+                        <li><a href="#">الاستضافة السحابية</a></li>
+                        <li><a href="#">تطوير الويب</a></li>
+                        <li><a href="#">تطبيقات الموبايل</a></li>
+                        <li><a href="#">الأمن السيبراني</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>الشركة</h4>
+                    <ul>
+                        <li><a href="#">عن الشركة</a></li>
+                        <li><a href="#">فريق العمل</a></li>
+                        <li><a href="#">الوظائف</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>النشرة البريدية</h4>
+                    <p style="color:var(--gray-light); margin-bottom:15px; font-size:0.9rem;">اشترك ليصلك أحدث تقنيات السحابة والبرمجة.</p>
+                    <div style="display:flex;">
+                        <input type="email" placeholder="بريدك الإلكتروني" style="padding:10px; border:none; border-radius:0 5px 5px 0; outline:none; width:100%;">
+                        <button style="background:var(--blue-cyan); border:none; padding:10px 15px; color:#fff; border-radius:5px 0 0 5px; cursor:pointer;"><i class="fas fa-envelope"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © 2026 | تم التطوير بحب بواسطة بلو تك للحلول التقنية</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. تأثير شريط التنقل (Navbar Scroll Effect)
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 2. قائمة الموبايل (Mobile Menu Toggle)
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuBtn.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // إغلاق القائمة عند النقر على رابط
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.querySelector('i').classList.add('fa-bars');
+                menuBtn.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // 3. عداد الأرقام الذكي (Numbers Counter)
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; // سرعة العداد
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // تشغيل العداد عند الوصول للقسم
+        let observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('.stats-section'));
+
+        // 4. فلترة الأعمال (Portfolio Filter)
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // إزالة الأكتيف من الكل
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 5. تبديل خطط الأسعار (Pricing Toggle: Monthly / Yearly)
+        const pricingToggle = document.getElementById('pricingToggle');
+        const priceValues = document.querySelectorAll('.price-card .value');
+        const timeLabels = document.querySelectorAll('.price-amount span:last-child');
+
+        pricingToggle.addEventListener('change', () => {
+            if (pricingToggle.checked) {
+                // سنوي
+                priceValues.forEach(val => val.innerText = val.getAttribute('data-yearly'));
+                timeLabels.forEach(label => label.innerText = '/سنة');
+            } else {
+                // شهري
+                priceValues.forEach(val => val.innerText = val.getAttribute('data-monthly'));
+                timeLabels.forEach(label => label.innerText = '/شهر');
+            }
+        });
+    </script>
+</body>
+</html>
